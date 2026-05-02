@@ -1,0 +1,630 @@
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+/* LOGIN / REGISTER */
+
+body{
+background:#f0f2f5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-wrapper{
+width:100%;
+max-width:420px;
+}
+
+.login-card{
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+display:flex;
+flex-direction:column;
+gap:18px;
+text-align:center;
+}
+
+.login-card h1{
+font-size:26px;
+color:#333;
+}
+
+.login-card input{
+padding:14px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+.login-card input:focus{
+outline:none;
+border-color:#3498db;
+}
+
+.login-card button{
+padding:14px;
+border:none;
+border-radius:8px;
+background:#3498db;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.login-card button:hover{
+background:#2980b9;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-body{
+display:block;
+height:auto;
+}
+
+.dashboard{
+display:flex;
+min-height:100vh;
+width:100%;
+}
+
+/* SIDEBAR (FIXED FULL HEIGHT) */
+
+.sidebar{
+width:250px;
+background:#1f2a36;
+color:white;
+padding:30px 20px;
+
+display:flex;
+flex-direction:column;
+
+min-height:100vh; /* FULL HEIGHT FIX */
+position:sticky;
+top:0;
+
+box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2{
+margin-bottom:30px;
+font-weight:600;
+}
+
+.sidebar a{
+display:block;
+color:#dfe6e9;
+text-decoration:none;
+padding:12px;
+margin-bottom:10px;
+border-radius:6px;
+transition:0.2s;
+}
+
+.sidebar a:hover{
+background:#2d3e50;
+}
+
+/* PROFILE AREA (BOTTOM FIX) */
+
+.sidebar-profile{
+margin-top:auto; /* PUSH TO BOTTOM */
+padding-top:20px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* PROFILE ROW */
+
+.profile-row{
+display:flex;
+align-items:center;
+gap:12px;
+cursor:pointer;
+padding:10px;
+border-radius:8px;
+transition:0.2s;
+}
+
+.profile-row:hover{
+background:#2d3e50;
+}
+
+/* AVATAR */
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#3498db;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:white;
+}
+
+/* NAME */
+
+.profile-name{
+font-size:14px;
+font-weight:600;
+color:white;
+}
+
+/* POPUP */
+
+.profile-popup{
+position:absolute;
+bottom:90px;
+left:20px;
+background:white;
+color:black;
+width:200px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+display:none;
+}
+
+.profile-popup p{
+font-size:14px;
+margin-bottom:10px;
+word-break:break-all;
+}
+
+.profile-popup button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#e74c3c;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.profile-popup button:hover{
+background:#c0392b;
+}
+
+.showProfile{
+display:block;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:40px;
+background:#f5f6fa;
+}
+
+.main h1{
+margin-bottom:30px;
+color:#333;
+}
+
+/* DASHBOARD CARDS */
+
+.card-container{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:30px;
+width:230px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+.card h3{
+margin-bottom:10px;
+font-size:16px;
+color:#555;
+}
+
+.card p{
+font-size:30px;
+font-weight:bold;
+color:#3498db;
+}
+
+/* PLACES GRID */
+
+.places-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+/* PLACE CARD */
+
+.place-card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 18px rgba(0,0,0,0.08);
+transition:0.2s;
+}
+
+.place-card:hover{
+transform:translateY(-4px);
+}
+
+.place-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.place-info{
+padding:20px;
+}
+
+.place-location{
+color:#777;
+font-size:14px;
+margin-bottom:10px;
+}
+
+.place-price{
+font-weight:bold;
+color:#3498db;
+margin-bottom:15px;
+}
+
+.place-info button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#3498db;
+color:white;
+cursor:pointer;
+}
+
+.place-info button:hover{
+background:#2980b9;
+}
+
+.place-info button:disabled{
+background:gray;
+}
+
+/* SEARCH */
+
+.search-bar{
+display:flex;
+gap:15px;
+margin-bottom:30px;
+flex-wrap:wrap;
+}
+
+.search-bar input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.search-bar button{
+padding:10px 20px;
+background:#3498db;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.search-bar button:hover{
+background:#2980b9;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-btn{
+margin-top:12px;
+background:#e74c3c;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+width:100%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.places-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.places-grid{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+display:none;
+}
+
+.main{
+padding:20px;
+}
+
+}
+/* ================================= */
+/* SAFE UI POLISH (NO BREAK VERSION) */
+/* ================================= */
+
+/* Smooth overall feel (VERY LIGHT) */
+*{
+transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Better hover feel for sidebar */
+.sidebar a:hover{
+transform: translateX(3px);
+}
+
+/* Slight card lift (already exists but smoother) */
+.card{
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover{
+transform: translateY(-4px);
+box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* Place cards smoother */
+.place-card{
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.place-card:hover{
+transform: translateY(-5px);
+box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+/* Buttons feel more premium */
+button{
+transition: all 0.2s ease;
+}
+
+button:hover{
+transform: scale(1.02);
+}
+
+/* Profile popup smoother appearance */
+.profile-popup{
+transition: opacity 0.2s ease, transform 0.2s ease;
+opacity: 0;
+transform: translateY(10px);
+}
+
+.showProfile{
+display: block;
+opacity: 1;
+transform: translateY(0);
+}
+
+/* PAYMENT MODAL UPGRADE */
+
+.payment-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.payment-modal{
+background:white;
+width:350px;
+border-radius:12px;
+padding:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+animation:fadeIn 0.25s ease;
+}
+
+.payment-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.payment-header h2{
+font-size:18px;
+color:#333;
+}
+
+.close-btn{
+font-size:22px;
+cursor:pointer;
+}
+
+.payment-options{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-bottom:20px;
+}
+
+.payment-option{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.payment-option:hover{
+border-color:#3498db;
+background:#f0f8ff;
+}
+
+.payment-option input{
+accent-color:#3498db;
+}
+
+.confirm-btn{
+width:100%;
+padding:12px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+.confirm-btn:hover{
+background:#2980b9;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(0.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* RECEIPT UI */
+
+.receipt-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.receipt-card{
+background:white;
+width:380px;
+border-radius:12px;
+padding:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+animation:fadeIn 0.25s ease;
+}
+
+.receipt-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.receipt-header h2{
+font-size:20px;
+color:#333;
+}
+
+.receipt-body{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.receipt-section p{
+margin:0;
+font-size:14px;
+color:#555;
+}
+
+.receipt-section strong{
+color:#333;
+}
+
+.receipt-section.total{
+margin-top:10px;
+padding-top:10px;
+border-top:1px solid #eee;
+}
+
+.receipt-section.total h3{
+color:#3498db;
+font-size:22px;
+}
+
+.receipt-btn{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#3498db;
+border:none;
+color:white;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+.receipt-btn:hover{
+background:#2980b9;
+}
+
+.admin-actions{
+display:flex;
+gap:12px;
+margin-top:15px;
+}
+
+.admin-actions button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+.approve-btn{
+background:#2ecc71;
+color:white;
+}
+
+.reject-btn{
+background:#e74c3c;
+color:white;
+}

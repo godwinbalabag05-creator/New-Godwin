@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Bookings</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+<div id="sidebarContainer"></div>
+
+<div class="main">
+
+<h1>My Bookings</h1>
+
+<div id="bookingsContainer" class="places-grid"></div>
+
+</div>
+
+</div>
+
+<script src="js/ui.js"></script>
+
+<script>
+
+loadSidebar()
+
+let bookings = JSON.parse(localStorage.getItem("bookings")) || []
+let places = JSON.parse(localStorage.getItem("places")) || []
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+
+let container = document.getElementById("bookingsContainer")
+
+function displayBookings(){
+
+container.innerHTML=""
+
+let myBookings = bookings.filter(b => b.userEmail === currentUser.email)
+
+myBookings.forEach(b => {
+
+let place = places.find(p => p.id === b.placeId)
+
+let card = document.createElement("div")
+card.classList.add("place-card")
+
+card.innerHTML = `
+<img src="${place.image}">
+<div class="place-info">
+<h3>${place.name}</h3>
+<p class="place-location">${place.location}</p>
+<p class="place-price">₱${place.price}</p>
+<p>Status: 
+${b.status === "Pending" ? "🟡 Pending Approval" : 
+  b.status === "Approved" ? "🟢 Active" : 
+  b.status === "Rejected" ? "🔴 Rejected" : b.status}
+</p>
+<p>Payment: ${b.payment}</p>
+
+<button onclick="viewReceipt(${b.id})">View Receipt</button>
+
+<button class="cancel-btn" onclick="cancelBooking(${place.id})">Cancel</button>
+</div>
+`
+
+container.appendChild(card)
+
+})
+
+}
+
+function cancelBooking(id){
+
+bookings = bookings.filter(b => !(b.placeId === id && b.userEmail === currentUser.email))
+
+places.forEach(p=>{
+if(p.id===id){ p.status="Available" }
+})
+
+localStorage.setItem("bookings", JSON.stringify(bookings))
+localStorage.setItem("places", JSON.stringify(places))
+
+displayBookings()
+
+}
+
+displayBookings()
+
+
+function viewReceipt(id){
+
+let booking = bookings.find(b => b.id === id)
+let place = places.find(p => p.id === booking.placeId)
+
+/* FILL DATA */
+
+document.getElementById("receiptRef").innerText = booking.receipt.reference
+document.getElementById("receiptPlace").innerText = booking.placeName
+document.getElementById("receiptLocation").innerText = place.location
+document.getElementById("receiptAmount").innerText = "₱" + booking.receipt.amount
+document.getElementById("receiptPayment").innerText = booking.receipt.method
+document.getElementById("receiptDate").innerText = booking.date
+
+/* SHOW MODAL */
+
+document.getElementById("receiptModal").style.display = "flex"
+
+}
+
+function closeReceipt(){
+document.getElementById("receiptModal").style.display = "none"
+}
+
+</script>
+
+<div id="receiptModal" class="receipt-overlay">
+
+<div class="receipt-card">
+
+<div class="receipt-header">
+<h2>Booking Receipt</h2>
+<span onclick="closeReceipt()" class="close-btn">&times;</span>
+</div>
+
+<div class="receipt-body">
+
+<div class="receipt-section">
+<p><strong>Reference ID:</strong></p>
+<p id="receiptRef"></p>
+</div>
+
+<div class="receipt-section">
+<p><strong>Place:</strong></p>
+<p id="receiptPlace"></p>
+</div>
+
+<div class="receipt-section">
+<p><strong>Location:</strong></p>
+<p id="receiptLocation"></p>
+</div>
+
+<div class="receipt-section">
+<p><strong>Date Booked:</strong></p>
+<p id="receiptDate"></p>
+</div>
+
+<hr>
+
+<div class="receipt-section">
+<p><strong>Payment Method:</strong></p>
+<p id="receiptPayment"></p>
+</div>
+
+<div class="receipt-section total">
+<p>Total Amount</p>
+<h3 id="receiptAmount"></h3>
+</div>
+
+</div>
+
+<button class="receipt-btn" onclick="closeReceipt()">Done</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
+

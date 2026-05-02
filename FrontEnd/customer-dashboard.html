@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+<div id="sidebarContainer"></div>
+
+<div class="main">
+
+<h1>Dashboard</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h3>Available Places</h3>
+<p id="totalPlaces">0</p>
+</div>
+
+<div class="card">
+<h3>My Bookings</h3>
+<p id="totalBookings">0</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/ui.js"></script>
+
+<script>
+
+loadSidebar()
+
+let places = JSON.parse(localStorage.getItem("places")) || []
+let bookings = JSON.parse(localStorage.getItem("bookings")) || []
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+
+let available = places.filter(p => p.status === "Available")
+document.getElementById("totalPlaces").innerText = available.length
+
+if(currentUser){
+let myBookings = bookings.filter(b => b.userEmail === currentUser.email)
+document.getElementById("totalBookings").innerText = myBookings.length
+}
+
+</script>
+
+</body>
+</html>

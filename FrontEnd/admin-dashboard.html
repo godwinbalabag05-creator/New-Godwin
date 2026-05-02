@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+<!-- SIDEBAR (UNCHANGED STYLE) -->
+<div class="sidebar">
+<h2>Admin Panel</h2>
+
+<a href="#" onclick="showSection('dashboard')">Dashboard</a>
+<a href="#" onclick="showSection('places')">Manage Places</a>
+<a href="#" onclick="showSection('bookings')">Bookings</a>
+<a href="#" onclick="showSection('requests')">Requests <span id="notifCount"></span></a>
+
+<a href="login.html">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Admin Dashboard</h1>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboardSection">
+
+<div class="card-container">
+
+<div class="card">
+<h3>Total Places</h3>
+<p id="totalPlaces">0</p>
+</div>
+
+<div class="card">
+<h3>Active Bookings</h3>
+<p id="activeBookings">0</p>
+</div>
+
+<div class="card">
+<h3>Pending Requests</h3>
+<p id="pendingRequests">0</p>
+</div>
+
+<div class="card">
+<h3>Total Revenue</h3>
+<p id="totalRevenue">₱0</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= PLACES ================= -->
+<div id="placesSection" style="display:none;">
+<h2>Manage Places</h2>
+<div id="placesContainer" class="places-grid"></div>
+</div>
+
+<!-- ================= BOOKINGS ================= -->
+<div id="bookingsSection" style="display:none;">
+<h2>Bookings</h2>
+<div id="bookingsContainer" class="places-grid"></div>
+</div>
+
+<!-- ================= REQUESTS ================= -->
+<div id="requestsSection" style="display:none;">
+<h2>Requests (Mailbox)</h2>
+<div id="requestsContainer" class="places-grid"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* LOAD DATA */
+
+let places = JSON.parse(localStorage.getItem("places")) || []
+let bookings = JSON.parse(localStorage.getItem("bookings")) || []
+let users = JSON.parse(localStorage.getItem("users")) || []
+
+/* ================= SECTION SWITCH ================= */
+
+function showSection(section){
+
+document.getElementById("dashboardSection").style.display="none"
+document.getElementById("placesSection").style.display="none"
+document.getElementById("bookingsSection").style.display="none"
+document.getElementById("requestsSection").style.display="none"
+
+if(section==="dashboard") document.getElementById("dashboardSection").style.display="block"
+if(section==="places") {
+document.getElementById("placesSection").style.display="block"
+loadPlaces()
+}
+if(section==="bookings") {
+document.getElementById("bookingsSection").style.display="block"
+loadBookings()
+}
+if(section==="requests") {
+document.getElementById("requestsSection").style.display="block"
+loadRequests()
+}
+
+}
+
+/* ================= DASHBOARD ================= */
+
+function loadDashboard(){
+
+document.getElementById("totalPlaces").innerText = places.length
+
+let active = bookings.filter(b => b.status === "Approved")
+document.getElementById("activeBookings").innerText = active.length
+
+let pending = bookings.filter(b => b.status === "Pending")
+document.getElementById("pendingRequests").innerText = pending.length
+
+document.getElementById("notifCount").innerText = pending.length > 0 ? `(${pending.length})` : ""
+
+let revenue = 0
+
+active.forEach(b=>{
+let p = places.find(pl => pl.id === b.placeId)
+if(p) revenue += p.price
+})
+
+document.getElementById("totalRevenue").innerText = "₱" + revenue
+
+}
+
+loadDashboard()
+
+/* ================= MANAGE PLACES ================= */
+
+function loadPlaces(){
+
+let container = document.getElementById("placesContainer")
+container.innerHTML=""
+
+places.forEach(p=>{
+
+let card = document.createElement("div")
+card.classList.add("place-card")
+
+card.innerHTML = `
+<img src="${p.image}">
+<div class="place-info">
+<h3>${p.name}</h3>
+<p>${p.location}</p>
+<p>₱${p.price}</p>
+
+<button onclick="togglePlace(${p.id})">
+${p.status === "Available" ? "Set Unavailable" : "Set Available"}
+</button>
+
+</div>
+`
+
+container.appendChild(card)
+
+})
+
+}
+
+function togglePlace(id){
+
+places.forEach(p=>{
+if(p.id===id){
+p.status = p.status === "Available" ? "Unavailable" : "Available"
+}
+})
+
+localStorage.setItem("places", JSON.stringify(places))
+loadPlaces()
+
+}
+
+/* ================= BOOKINGS ================= */
+
+function loadBookings(){
+
+let container = document.getElementById("bookingsContainer")
+container.innerHTML=""
+
+let approved = bookings.filter(b => b.status === "Approved")
+
+approved.forEach(b=>{
+
+let place = places.find(p=>p.id===b.placeId)
+
+let card = document.createElement("div")
+card.classList.add("place-card")
+
+card.innerHTML = `
+<img src="${place.image}">
+<div class="place-info">
+<h3>${place.name}</h3>
+<p>${b.userEmail}</p>
+<p>${b.payment}</p>
+<p>Status: Active</p>
+</div>
+`
+
+container.appendChild(card)
+
+})
+
+}
+
+/* ================= REQUESTS ================= */
+
+function loadRequests(){
+
+let container = document.getElementById("requestsContainer")
+container.innerHTML=""
+
+let pending = bookings.filter(b => b.status === "Pending")
+
+pending.forEach(b=>{
+
+let place = places.find(p=>p.id===b.placeId)
+
+let card = document.createElement("div")
+card.classList.add("place-card")
+
+card.innerHTML = `
+<img src="${place.image}">
+<div class="place-info">
+<h3>${place.name}</h3>
+<p>${b.userEmail}</p>
+<p>${b.payment}</p>
+
+<div class="admin-actions">
+<button class="approve-btn" onclick="approve(${b.id})">Approve</button>
+<button class="reject-btn" onclick="reject(${b.id})">Reject</button>
+</div>
+
+</div>
+`
+
+container.appendChild(card)
+
+})
+
+}
+
+/* APPROVE */
+
+function approve(bookingId){
+
+let booking = bookings.find(b => b.id === bookingId)
+
+if(!booking) return
+
+booking.status = "Approved"
+
+/* SET PLACE OCCUPIED */
+places.forEach(p=>{
+if(p.id === booking.placeId){
+p.status = "Occupied"
+}
+})
+
+localStorage.setItem("bookings", JSON.stringify(bookings))
+localStorage.setItem("places", JSON.stringify(places))
+
+loadRequests()
+loadDashboard()
+
+}
+
+/* REJECT */
+
+function reject(bookingId){
+
+let booking = bookings.find(b => b.id === bookingId)
+if(!booking) return
+
+booking.status = "Rejected"
+
+/* 🔥 FREE THE PLACE */
+places.forEach(p=>{
+if(p.id === booking.placeId){
+p.status = "Available"
+}
+})
+
+localStorage.setItem("bookings", JSON.stringify(bookings))
+localStorage.setItem("places", JSON.stringify(places))
+
+loadRequests()
+loadDashboard()
+
+}
+
+</script>
+
+</body>
+</html>

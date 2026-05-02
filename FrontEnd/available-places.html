@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Available Places</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard">
+
+<div id="sidebarContainer"></div>
+
+<div class="main">
+
+<h1>Find a Place</h1>
+
+<div class="search-bar">
+<input type="text" id="searchName" placeholder="Search location or name">
+<input type="number" id="minPrice" placeholder="Min Price">
+<input type="number" id="maxPrice" placeholder="Max Price">
+<button onclick="searchPlaces()">Search</button>
+</div>
+
+<div id="placesContainer" class="places-grid"></div>
+
+</div>
+
+</div>
+
+<script src="js/ui.js"></script>
+<script src="js/places.js"></script>
+
+<script>
+loadSidebar()
+</script>
+
+<!-- IMPROVED PAYMENT MODAL -->
+<div id="paymentModal" class="payment-overlay">
+
+<div class="payment-modal">
+
+<div class="payment-header">
+<h2>Select Payment Method</h2>
+<span class="close-btn" onclick="closePayment()">&times;</span>
+</div>
+
+<div class="payment-options">
+
+<label class="payment-option">
+<input type="radio" name="payment" value="GCash" checked>
+<span>📱 GCash</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Card">
+<span>💳 Credit / Debit Card</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="PayPal">
+<span>🅿️ PayPal</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Cash">
+<span>💵 Pay at Location</span>
+</label>
+
+</div>
+
+<button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+
+</div>
+
+</div>
+
+
+</body>
+</html>
